@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avance Curricular Interactivo | Licenciatura en Ingeniería en Ciencia de Datos UC</title>
+  <meta name="description" content="Visualizador y simulador interactivo de la malla curricular de la Licenciatura en Ingeniería en Ciencia de Datos (LICD) de la Pontificia Universidad Católica de Chile.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Navbar / Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-badge">LICD · UC</div>
+        <div>
+          <h1 class="header-title">Avance Curricular Licenciatura en Ingeniería en Ciencia de Datos</h1>
+          <p class="header-subtitle">Pontificia Universidad Católica de Chile · Malla Oficial Actualizada (405 Créditos UC)</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="btn-export" title="Descargar archivo con tu avance">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportar
+          </button>
+          <label class="btn btn-secondary" title="Cargar avance previamente guardado">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Importar
+            <input type="file" id="input-import" accept=".json" style="display: none;">
+          </label>
+          <button class="btn btn-danger" id="btn-reset" title="Reiniciar todos los ramos a pendiente">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top Dashboard: Progress & Stats -->
+    <section class="dashboard">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Créditos Aprobados</span>
+          <div class="stat-value"><span id="stat-credits">0</span> <small>/ 405</small></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Cursos Aprobados</span>
+          <div class="stat-value"><span id="stat-courses">0</span> <small>/ 40</small></div>
+        </div>
+        <div class="stat-card highlight">
+          <span class="stat-label">Avance General</span>
+          <div class="stat-value"><span id="stat-percent">0%</span></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Ramos Disponibles</span>
+          <div class="stat-value"><span id="stat-available">0</span> <small>listos p/ inscribir</small></div>
+        </div>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Control Toolbar: Miro Arrow Mode, Filters, Search -->
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <!-- Miro Arrows Mode Switch -->
+        <div class="toggle-group">
+          <span class="toggle-label">Modo Flechas (Estilo Miro):</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-all-arrows">
+            <span class="slider round"></span>
+          </label>
+          <span class="toggle-status" id="toggle-status-text">Al seleccionar curso</span>
+        </div>
+
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="input-search" placeholder="Buscar por sigla o nombre...">
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <!-- Area filter badges -->
+        <div class="filter-pills" id="area-filters">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide / Legend -->
+    <section class="arrow-legend">
+      <div class="legend-item"><span class="legend-line prereq"></span> <span>Prerrequisitos directos (entrantes)</span></div>
+      <div class="legend-item"><span class="legend-line unlock"></span> <span>Cursos que desbloquea (salientes)</span></div>
+      <div class="legend-item"><span class="status-indicator available"></span> <span>Disponible para cursar</span></div>
+      <div class="legend-item"><span class="status-indicator locked"></span> <span>Bloqueado por requisitos</span></div>
+      <div class="legend-item"><span class="status-indicator approved"></span> <span>Aprobado</span></div>
+    </section>
+
+    <!-- Interactive Canvas & Semesters Board -->
+    <main class="board-wrapper" id="board-wrapper">
+      <div class="board-container" id="board-container">
+        <!-- SVG Connections Overlay -->
+        <svg class="svg-connections" id="svg-connections">
+          <defs>
+            <!-- Marker for prerequisite incoming arrows (Amber) -->
+            <marker id="arrow-prereq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+            </marker>
+            <!-- Marker for unlock outgoing arrows (Cyan) -->
+            <marker id="arrow-unlock" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+            <!-- Marker for ambient all-arrows mode (Subtle) -->
+            <marker id="arrow-ambient" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+            </marker>
+          </defs>
+          <g id="svg-paths-ambient"></g>
+          <g id="svg-paths-active"></g>
+        </svg>
+
+        <!-- Semester Columns Container -->
+        <div class="semesters-row" id="semesters-row">
+          <!-- Semester columns injected by app.js -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Detailed Course Drawer / Inspector -->
+    <aside class="course-drawer" id="course-drawer">
+      <div class="drawer-header">
+        <div class="drawer-badge" id="drawer-area-badge">IIC</div>
+        <button class="drawer-close" id="drawer-close-btn">&times;</button>
+      </div>
+      <h2 class="drawer-title" id="drawer-name">Nombre de la Asignatura</h2>
+      <div class="drawer-code" id="drawer-code">IIC1103</div>
+      
+      <div class="drawer-meta-grid">
+        <div class="drawer-meta-item">
+          <span class="meta-label">Semestre</span>
+          <span class="meta-val" id="drawer-sem">1</span>
+        </div>
+        <div class="drawer-meta-item">
+          <span class="meta-label">Créditos UC</span>
+          <span class="meta-val" id="drawer-credits">10</span>
+        </div>
+        <div class="drawer-meta-item">
+          <span class="meta-label">Estado</span>
+          <span class="meta-val" id="drawer-status">Pendiente</span>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Prerrequisitos necesarios:</h3>
+        <div class="badge-list" id="drawer-prereqs"></div>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Asignaturas que desbloquea:</h3>
+        <div class="badge-list" id="drawer-unlocks"></div>
+      </div>
+
+      <div class="drawer-actions">
+        <button class="btn btn-primary" id="drawer-toggle-btn">Marcar como Aprobado</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
