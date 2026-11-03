@@ -2,9 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Avance Curricular Interactivo | Licenciatura en Ingeniería en Ciencia de Datos UC</title>
-  <meta name="description" content="Visualizador y simulador interactivo de la malla curricular de la Licenciatura en Ingeniería en Ciencia de Datos (LICD) de la Pontificia Universidad Católica de Chile.">
+  <meta name="description" content="Visualizador y simulador interactivo de la malla curricular de la Licenciatura en Ingeniería en Ciencia de Datos (LICD) de la Pontificia Universidad Católica de Chile. Optimizado para computadores y celulares.">
+  <meta name="theme-color" content="#090d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,25 +19,25 @@
     <header class="header">
       <div class="header-left">
         <div class="logo-badge">LICD · UC</div>
-        <div>
-          <h1 class="header-title">Avance Curricular Licenciatura en Ingeniería en Ciencia de Datos</h1>
-          <p class="header-subtitle">Pontificia Universidad Católica de Chile · Malla Oficial Actualizada (405 Créditos UC)</p>
+        <div class="header-text-group">
+          <h1 class="header-title">Avance Curricular Ciencia de Datos</h1>
+          <p class="header-subtitle">Pontificia Universidad Católica de Chile · Malla Oficial (405 Créditos UC)</p>
         </div>
       </div>
       <div class="header-right">
         <div class="header-actions">
-          <button class="btn btn-secondary" id="btn-export" title="Descargar archivo con tu avance">
+          <button class="btn btn-secondary btn-icon-only-mobile" id="btn-export" title="Descargar archivo con tu avance">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Exportar
+            <span class="btn-text">Exportar</span>
           </button>
-          <label class="btn btn-secondary" title="Cargar avance previamente guardado">
+          <label class="btn btn-secondary btn-icon-only-mobile" title="Cargar avance previamente guardado">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-            Importar
+            <span class="btn-text">Importar</span>
             <input type="file" id="input-import" accept=".json" style="display: none;">
           </label>
-          <button class="btn btn-danger" id="btn-reset" title="Reiniciar todos los ramos a pendiente">
+          <button class="btn btn-danger btn-icon-only-mobile" id="btn-reset" title="Reiniciar todos los ramos a pendiente">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            Reiniciar
+            <span class="btn-text">Reiniciar</span>
           </button>
         </div>
       </div>
@@ -56,8 +59,8 @@
           <div class="stat-value"><span id="stat-percent">0%</span></div>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Ramos Disponibles</span>
-          <div class="stat-value"><span id="stat-available">0</span> <small>listos p/ inscribir</small></div>
+          <span class="stat-label">Disponibles</span>
+          <div class="stat-value"><span id="stat-available">0</span> <small>p/ inscribir</small></div>
         </div>
       </div>
 
@@ -73,8 +76,8 @@
       <div class="toolbar-left">
         <!-- Miro Arrows Mode Switch -->
         <div class="toggle-group">
-          <span class="toggle-label">Modo Flechas (Estilo Miro):</span>
-          <label class="switch">
+          <span class="toggle-label">Flechas Miro:</span>
+          <label class="switch" aria-label="Alternar mostrar todas las flechas">
             <input type="checkbox" id="toggle-all-arrows">
             <span class="slider round"></span>
           </label>
@@ -83,24 +86,41 @@
 
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="input-search" placeholder="Buscar por sigla o nombre...">
+          <input type="text" id="input-search" placeholder="Buscar sigla o ramo...">
         </div>
       </div>
 
       <div class="toolbar-right">
         <!-- Area filter badges -->
-        <div class="filter-pills" id="area-filters">
-          <!-- Populated by JS -->
+        <div class="filter-pills-scroll">
+          <div class="filter-pills" id="area-filters">
+            <!-- Populated by JS -->
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Quick Semester Navigator (Mobile & Desktop) -->
+    <nav class="sem-nav" id="sem-nav" aria-label="Navegación rápida de semestres">
+      <span class="sem-nav-label">Semestres:</span>
+      <div class="sem-nav-pills" id="sem-nav-pills">
+        <button class="sem-nav-btn active" data-sem="1">S1</button>
+        <button class="sem-nav-btn" data-sem="2">S2</button>
+        <button class="sem-nav-btn" data-sem="3">S3</button>
+        <button class="sem-nav-btn" data-sem="4">S4</button>
+        <button class="sem-nav-btn" data-sem="5">S5</button>
+        <button class="sem-nav-btn" data-sem="6">S6</button>
+        <button class="sem-nav-btn" data-sem="7">S7</button>
+        <button class="sem-nav-btn" data-sem="8">S8</button>
+      </div>
+    </nav>
+
     <!-- Guide / Legend -->
     <section class="arrow-legend">
-      <div class="legend-item"><span class="legend-line prereq"></span> <span>Prerrequisitos directos (entrantes)</span></div>
-      <div class="legend-item"><span class="legend-line unlock"></span> <span>Cursos que desbloquea (salientes)</span></div>
-      <div class="legend-item"><span class="status-indicator available"></span> <span>Disponible para cursar</span></div>
-      <div class="legend-item"><span class="status-indicator locked"></span> <span>Bloqueado por requisitos</span></div>
+      <div class="legend-item"><span class="legend-line prereq"></span> <span>Prerrequisitos</span></div>
+      <div class="legend-item"><span class="legend-line unlock"></span> <span>Desbloquea</span></div>
+      <div class="legend-item"><span class="status-indicator available"></span> <span>Disponible</span></div>
+      <div class="legend-item"><span class="status-indicator locked"></span> <span>Bloqueado</span></div>
       <div class="legend-item"><span class="status-indicator approved"></span> <span>Aprobado</span></div>
     </section>
 
@@ -134,11 +154,15 @@
       </div>
     </main>
 
-    <!-- Detailed Course Drawer / Inspector -->
-    <aside class="course-drawer" id="course-drawer">
+    <!-- Backdrop for mobile bottom-sheet -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <!-- Detailed Course Drawer / Bottom Sheet on Mobile -->
+    <aside class="course-drawer" id="course-drawer" role="dialog" aria-modal="true">
+      <div class="drawer-drag-handle"></div>
       <div class="drawer-header">
         <div class="drawer-badge" id="drawer-area-badge">IIC</div>
-        <button class="drawer-close" id="drawer-close-btn">&times;</button>
+        <button class="drawer-close" id="drawer-close-btn" aria-label="Cerrar detalles">&times;</button>
       </div>
       <h2 class="drawer-title" id="drawer-name">Nombre de la Asignatura</h2>
       <div class="drawer-code" id="drawer-code">IIC1103</div>
@@ -159,7 +183,7 @@
       </div>
 
       <div class="drawer-section">
-        <h3>Prerrequisitos necesarios:</h3>
+        <h3>Prerrequisitos directos:</h3>
         <div class="badge-list" id="drawer-prereqs"></div>
       </div>
 

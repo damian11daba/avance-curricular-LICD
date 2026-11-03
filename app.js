@@ -1,6 +1,6 @@
 /**
  * Avance Curricular LICD - Pontificia Universidad Católica de Chile
- * Script principal con lógica interactiva, cálculo de prerrequisitos y renderizado de flechas SVG (Miro-style).
+ * Script interactivo optimizado para Desktop y Celulares (Touch, Bottom Sheet, Flechas Miro Bézier).
  */
 
 const FALLBACK_MALLA = {
@@ -101,13 +101,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Setup DOM elements
   initFilters();
   initListeners();
+  initSemesterNav();
   renderBoard();
   updateStats();
 
   // Initial draw of connections
   setTimeout(() => {
     drawConnections();
-  }, 100);
+  }, 120);
 });
 
 // Load progress from LocalStorage
@@ -132,6 +133,47 @@ function loadStorage() {
 function saveStorage() {
   localStorage.setItem("licd_approved_v2", JSON.stringify([...approvedCourses]));
   localStorage.setItem("licd_show_all_arrows", JSON.stringify(showAllArrows));
+}
+
+// Quick Semester Navigator
+function initSemesterNav() {
+  const btns = document.querySelectorAll(".sem-nav-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const semNum = btn.dataset.sem;
+      const targetCol = document.getElementById(`sem-col-${semNum}`);
+      if (targetCol) {
+        targetCol.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  // Track scroll position to update active semester pill
+  const boardWrapper = document.getElementById("board-wrapper");
+  boardWrapper.addEventListener("scroll", () => {
+    updateActiveSemesterNav();
+  }, { passive: true });
+}
+
+function updateActiveSemesterNav() {
+  const boardWrapper = document.getElementById("board-wrapper");
+  const scrollLeft = boardWrapper.scrollLeft + (boardWrapper.clientWidth / 2);
+
+  for (let s = 1; s <= 8; s++) {
+    const col = document.getElementById(`sem-col-${s}`);
+    if (col) {
+      const colLeft = col.offsetLeft;
+      const colRight = colLeft + col.offsetWidth;
+      if (scrollLeft >= colLeft && scrollLeft <= colRight) {
+        document.querySelectorAll(".sem-nav-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.sem === String(s));
+        });
+        break;
+      }
+    }
+  }
 }
 
 // Initialize Filters
@@ -216,6 +258,12 @@ function initListeners() {
   // Drawer Close
   document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
 
+  // Drawer Backdrop (Mobile tap outside bottom sheet)
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (backdrop) {
+    backdrop.addEventListener("click", closeDrawer);
+  }
+
   // Drawer Toggle Approval
   document.getElementById("drawer-toggle-btn").addEventListener("click", () => {
     if (selectedCourseId) {
@@ -225,25 +273,31 @@ function initListeners() {
   });
 
   // Window Resize & Board Scroll listener for arrows
-  let resizeTimer;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(drawConnections, 40);
-  });
+  let isDrawing = false;
+  const requestDraw = () => {
+    if (!isDrawing) {
+      isDrawing = true;
+      requestAnimationFrame(() => {
+        drawConnections();
+        isDrawing = false;
+      });
+    }
+  };
+
+  window.addEventListener("resize", requestDraw, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(requestDraw, 150), { passive: true });
 
   const boardWrapper = document.getElementById("board-wrapper");
-  boardWrapper.addEventListener("scroll", () => {
-    drawConnections();
-  });
+  boardWrapper.addEventListener("scroll", requestDraw, { passive: true });
 }
 
 function updateToggleText() {
   const textEl = document.getElementById("toggle-status-text");
   if (showAllArrows) {
-    textEl.innerText = "Todas las conexiones activas";
+    textEl.innerText = "Todas las flechas";
     textEl.style.color = "#10b981";
   } else {
-    textEl.innerText = "Al seleccionar o pasar cursor";
+    textEl.innerText = "Al seleccionar curso";
     textEl.style.color = "var(--accent-blue)";
   }
 }
@@ -330,7 +384,7 @@ function createCourseCard(course) {
     toggleCourseApproval(course.id);
   });
 
-  // Card Click: Select & Open Drawer
+  // Card Click: Select & Open Drawer / Bottom Sheet
   card.addEventListener("click", () => {
     if (selectedCourseId === course.id) {
       selectedCourseId = null;
@@ -343,7 +397,7 @@ function createCourseCard(course) {
     drawConnections();
   });
 
-  // Hover Events for Dynamic Arrows
+  // Hover Events for Dynamic Arrows (Desktops/Tablets)
   card.addEventListener("mouseenter", () => {
     hoveredCourseId = course.id;
     updateCardHighlights();
@@ -454,7 +508,6 @@ function drawConnections() {
   if (showAllArrows) {
     mallaData.cursos.forEach(course => {
       (course.prerequisitos || []).forEach(prereqId => {
-        // Skip active connections in ambient layer so active layer can glow
         if (activeId && (course.id === activeId || prereqId === activeId)) return;
 
         const pathD = calculateBezierPath(prereqId, course.id, boardRect);
@@ -551,14 +604,18 @@ function updateStats() {
   document.getElementById("progress-bar-fill").style.width = `${pct}%`;
 }
 
-// ================= DRAWER INSPECTOR =================
+// ================= DRAWER / BOTTOM SHEET INSPECTOR =================
 function openDrawer(courseId) {
   updateDrawer(courseId);
   document.getElementById("course-drawer").classList.add("open");
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (backdrop) backdrop.classList.add("active");
 }
 
 function closeDrawer() {
   document.getElementById("course-drawer").classList.remove("open");
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (backdrop) backdrop.classList.remove("active");
   selectedCourseId = null;
   updateCardHighlights();
   drawConnections();

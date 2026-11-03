@@ -11,6 +11,11 @@ Impartida conjuntamente por:
 
 ## 🎯 Características Principales
 
+* 📱 **100% Compatible con Celulares y Tablets:**
+  * **Diseño adaptativo táctil:** Barra de navegación rápida por semestres (`S1` a `S8`) para saltar de inmediato con un toque al semestre deseado.
+  * **Desplazamiento horizontal con Snap:** Las columnas de semestres se ajustan y centran suavemente al deslizar con el dedo.
+  * **Bottom Sheet en móviles:** El panel de detalles del curso se despliega desde abajo en pantallas pequeñas (estilo iOS/Android) con fondo atenuado y opciones táctiles cómodas.
+  * **Botones optimizados:** Objetivos táctiles amplios (mínimo 32px) para marcar ramos aprobados fácilmente sin errores táctiles.
 * 🔗 **Conexiones y flechas estilo Miro:** 
   * Flechas en curvas Bezier dinámicas en SVG que conectan automáticamente cada curso con sus prerrequisitos y con los ramos que desbloquea.
   * **Modo Enfoque:** Al pasar el cursor o hacer clic sobre una asignatura, se destacan en **ámbar** los prerrequisitos necesarios y en **celeste** los ramos que desbloqueas a futuro.
