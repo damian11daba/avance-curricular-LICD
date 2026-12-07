@@ -20,7 +20,7 @@
 1. `IIC1103` **Introducción a la Programación** (10 cr) — Sin prerrequisitos.
 2. `MAT1107` **Introducción al Cálculo** (10 cr) — Sin prerrequisitos.
 3. `MAT1207` **Introducción al Álgebra y Geometría** (10 cr) — Sin prerrequisitos.
-4. `MAT007` **Taller de Matemáticas para Estadística** (5 cr) — Sin prerrequisitos.
+4. `MAT007` **Taller de Matemáticas para Estadística** (15 cr) — Sin prerrequisitos.
 5. `FIL2001` **Filosofía: ¿Para Qué?** (10 cr) — Formación General.
 * *Transversal:* `VRA100C` **Examen de Comunicación Escrita** (0 cr).
 

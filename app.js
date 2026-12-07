@@ -5,6 +5,24 @@
 
 const FALLBACK_MALLA = {
   creditos_totales: 405,
+  tav_info: {
+    periodo_referencia: "2025-3 (Buscacursos UC)",
+    max_creditos: 15,
+    buscacursos_url: "https://buscacursos.uc.cl/",
+    nota_general: "La Temporada Académica de Verano (TAV) se realiza generalmente en enero con un tope habitual de 15 créditos UC en cursos lectivos. La oferta exacta varía cada verano según cada unidad académica.",
+    complementarios: [
+      { id: "MAT1620", nombre: "Cálculo II", area: "MAT", creditos: 10, categoria: "articulacion", prerequisitos_malla: ["MAT1610"], nota: "Útil para Minor de Articulación a Ingeniería Civil; revisar plan del minor o equivalencia." },
+      { id: "MAT1630", nombre: "Cálculo III", area: "MAT", creditos: 10, categoria: "articulacion", prerequisitos_malla: ["MAT1620"], nota: "Útil para Minor de Articulación a Ingeniería Civil." },
+      { id: "MAT1640", nombre: "Ecuaciones Diferenciales", area: "MAT", creditos: 10, categoria: "articulacion", prerequisitos_malla: ["MAT1620"], nota: "Útil para Minor de Articulación a Ingeniería Civil." },
+      { id: "MAT1203", nombre: "Álgebra Lineal", area: "MAT", creditos: 10, categoria: "equivalencia", prerequisitos_malla: ["MAT1207"], nota: "Curso clásico de Ingeniería. Consultar con el IMC antes de inscribir si buscas equivalencia con IMT2210 o articulación." },
+      { id: "EYP1113", nombre: "Probabilidades y Estadística", area: "EYP", creditos: 10, categoria: "equivalencia", prerequisitos_malla: ["MAT1610"], nota: "Curso transversal de Ingeniería. Consultar con el IMC antes de inscribir (el mínimo de LICD es EYP1025)." },
+      { id: "MAN3060", nombre: "Visualización de Datos", area: "IIC", creditos: 5, categoria: "opr_especialidad", prerequisitos_malla: [], nota: "Dictado en TAV 2025-3 (5 cr, Ingeniería). Confirmar autorización académica si deseas validarlo como crédito OPR." },
+      { id: "MAN3100", nombre: "Procesamiento de Datos Masivos", area: "IIC", creditos: 5, categoria: "opr_especialidad", prerequisitos_malla: [], nota: "Dictado en TAV 2025-3 (5 cr, Ingeniería). Confirmar autorización académica para OPR." },
+      { id: "MDS3100", nombre: "Ciencia de Datos Geoespaciales", area: "IMT", creditos: 5, categoria: "opr_especialidad", prerequisitos_malla: [], nota: "Dictado en TAV 2025-3 (5 cr, IMC). Curso de profundización / Magíster; requiere verificar requisitos de inscripción." },
+      { id: "MDS3130", nombre: "Procesamiento de Lenguaje Natural", area: "IMT", creditos: 5, categoria: "opr_especialidad", prerequisitos_malla: [], nota: "Dictado en TAV 2025-3 (5 cr, IMC). Curso de profundización / Magíster; requiere verificar requisitos de inscripción." },
+      { id: "FIL011", nombre: "Lógica", area: "OFG", creditos: 10, categoria: "electivo", prerequisitos_malla: [], nota: "Dictado por Filosofía en TAV 2025-3. Verificar en Buscacursos si aplica como OFG/optativo según tu cohorte." }
+    ]
+  },
   areas: {
     "IIC": { "nombre": "Computación", "color": "#3b82f6" },
     "MAT": { "nombre": "Matemáticas", "color": "#a855f7" },
@@ -16,56 +34,56 @@ const FALLBACK_MALLA = {
     "REQ": { "nombre": "Transversal", "color": "#eab308" }
   },
   cursos: [
-    { id: "IIC1103", nombre: "Introducción a la Programación", area: "IIC", creditos: 10, semestre: 1, prerequisitos: [] },
+    { id: "IIC1103", nombre: "Introducción a la Programación", area: "IIC", creditos: 10, semestre: 1, prerequisitos: [], tav: { tipo: "directo", nota: "Dictado regularmente en TAV (Ingeniería / DCC)." } },
     { id: "MAT1107", nombre: "Introducción al Cálculo", area: "MAT", creditos: 10, semestre: 1, prerequisitos: [] },
     { id: "MAT1207", nombre: "Introducción al Álgebra y Geometría", area: "MAT", creditos: 10, semestre: 1, prerequisitos: [] },
-    { id: "MAT007", nombre: "Taller de Matemáticas para Estadística", area: "MAT", creditos: 5, semestre: 1, prerequisitos: [] },
+    { id: "MAT007", nombre: "Taller de Matemáticas para Estadística", area: "MAT", creditos: 15, semestre: 1, prerequisitos: [] },
     { id: "FIL2001", nombre: "Filosofía: ¿Para Qué?", area: "OFG", creditos: 10, semestre: 1, prerequisitos: [] },
-    { id: "VRA100C", nombre: "Examen de Comunicación Escrita", area: "REQ", creditos: 0, semestre: 1, prerequisitos: [] },
+    { id: "VRA100C", nombre: "Examen de Comunicación Escrita", area: "REQ", creditos: 0, semestre: 1, prerequisitos: [], tav: { tipo: "requisito", nota: "Habilitado en TAV (0 cr, no consume tope de 15 créditos)." } },
 
     { id: "IIC2233", nombre: "Programación Avanzada", area: "IIC", creditos: 10, semestre: 2, prerequisitos: ["IIC1103"] },
     { id: "IMT2200", nombre: "Introducción a la Ciencia de Datos", area: "IMT", creditos: 10, semestre: 2, prerequisitos: ["IIC1103", "MAT1207"] },
     { id: "IMT2210", nombre: "Álgebra Lineal para Ciencia de Datos", area: "IMT", creditos: 10, semestre: 2, prerequisitos: ["IIC1103", "MAT1107", "MAT1207"] },
-    { id: "MAT1610", nombre: "Cálculo I", area: "MAT", creditos: 10, semestre: 2, prerequisitos: ["MAT1107"] },
-    { id: "TTF001", nombre: "Electivo Formación Teológica", area: "OFG", creditos: 10, semestre: 2, prerequisitos: [] },
-    { id: "VRA2000", nombre: "Test de Inglés", area: "REQ", creditos: 0, semestre: 2, prerequisitos: [] },
+    { id: "MAT1610", nombre: "Cálculo I", area: "MAT", creditos: 10, semestre: 2, prerequisitos: ["MAT1107"], tav: { tipo: "directo", nota: "Dictado regularmente en TAV (Facultad de Matemáticas)." } },
+    { id: "TTF001", nombre: "Electivo Formación Teológica", area: "OFG", creditos: 10, semestre: 2, prerequisitos: [], tav: { tipo: "electivo", nota: "En TAV suelen abrirse varios cursos TTF (ej. TTF036, TTF207, TTF208, TTF209, TTF226)." } },
+    { id: "VRA2000", nombre: "Test de Inglés", area: "REQ", creditos: 0, semestre: 2, prerequisitos: [], tav: { tipo: "requisito", nota: "Habilitado en TAV (English Test ALTE 2 + cursos EUC de nivelación)." } },
 
     { id: "IIC1253", nombre: "Matemáticas Discretas", area: "IIC", creditos: 10, semestre: 3, prerequisitos: ["IMT2210"] },
     { id: "IMT2220", nombre: "Cálculo para Ciencia de Datos", area: "IMT", creditos: 10, semestre: 3, prerequisitos: ["IMT2210", "MAT1610"] },
     { id: "IMT2230", nombre: "Álgebra Lineal Avanzada y Modelamiento", area: "IMT", creditos: 10, semestre: 3, prerequisitos: ["IMT2210", "MAT1610"] },
     { id: "ETI195", nombre: "Ética para Ciencia de Datos y Estadística", area: "ETI", creditos: 10, semestre: 3, prerequisitos: ["IIC2233", "IMT2200"] },
-    { id: "OFG1", nombre: "Electivo Formación General 1", area: "OFG", creditos: 10, semestre: 3, prerequisitos: [] },
+    { id: "OFG1", nombre: "Electivo Formación General 1", area: "OFG", creditos: 10, semestre: 3, prerequisitos: [], tav: { tipo: "electivo", nota: "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." } },
 
     { id: "EYP1025", nombre: "Modelos Probabilísticos", area: "EYP", creditos: 10, semestre: 4, prerequisitos: ["IMT2210", "IMT2230"] },
     { id: "IIC2133", nombre: "Estructuras de Datos y Algoritmos", area: "IIC", creditos: 10, semestre: 4, prerequisitos: ["IIC2233", "IIC1253"] },
     { id: "IIC2413", nombre: "Bases de Datos", area: "IIC", creditos: 10, semestre: 4, prerequisitos: ["IIC2233"] },
     { id: "IMT2250", nombre: "Optimización para Ciencia de Datos", area: "IMT", creditos: 10, semestre: 4, prerequisitos: ["IMT2210", "IMT2220"] },
-    { id: "OFG2", nombre: "Electivo Formación General 2", area: "OFG", creditos: 10, semestre: 4, prerequisitos: [] },
+    { id: "OFG2", nombre: "Electivo Formación General 2", area: "OFG", creditos: 10, semestre: 4, prerequisitos: [], tav: { tipo: "electivo", nota: "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." } },
 
     { id: "EYP2114", nombre: "Inferencia Estadística", area: "EYP", creditos: 10, semestre: 5, prerequisitos: ["EYP1025"] },
     { id: "IIC2613", nombre: "Inteligencia Artificial", area: "IIC", creditos: 10, semestre: 5, prerequisitos: ["IIC2233", "EYP1025"] },
     { id: "IIC2440", nombre: "Procesamiento de Datos Masivos", area: "IIC", creditos: 10, semestre: 5, prerequisitos: ["IIC2133", "IIC2413"] },
-    { id: "OPR1", nombre: "Optativo de Profundización / Minor 1", area: "OPR", creditos: 10, semestre: 5, prerequisitos: [] },
-    { id: "OFG3", nombre: "Electivo Formación General 3", area: "OFG", creditos: 10, semestre: 5, prerequisitos: [] },
+    { id: "OPR1", nombre: "Optativo de Profundización / Minor 1", area: "OPR", creditos: 10, semestre: 5, prerequisitos: [], tav: { tipo: "opr", nota: "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." } },
+    { id: "OFG3", nombre: "Electivo Formación General 3", area: "OFG", creditos: 10, semestre: 5, prerequisitos: [], tav: { tipo: "electivo", nota: "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." } },
 
     { id: "EYP210I", nombre: "Procesos Estocásticos Aplicados", area: "EYP", creditos: 10, semestre: 6, prerequisitos: ["EYP2114"] },
     { id: "EYP230I", nombre: "Análisis de Regresión", area: "EYP", creditos: 10, semestre: 6, prerequisitos: ["EYP2114"] },
     { id: "IIC2026", nombre: "Visualización de Información", area: "IIC", creditos: 10, semestre: 6, prerequisitos: ["IIC1103"] },
     { id: "IIC2433", nombre: "Minería de Datos", area: "IIC", creditos: 10, semestre: 6, prerequisitos: ["IIC1103", "IMT2210", "EYP1025"] },
-    { id: "OFG4", nombre: "Electivo Formación General 4", area: "OFG", creditos: 10, semestre: 6, prerequisitos: [] },
+    { id: "OFG4", nombre: "Electivo Formación General 4", area: "OFG", creditos: 10, semestre: 6, prerequisitos: [], tav: { tipo: "electivo", nota: "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." } },
 
     { id: "EYP211I", nombre: "Simulación Estocástica", area: "EYP", creditos: 10, semestre: 7, prerequisitos: ["EYP210I"] },
     { id: "EYP280I", nombre: "Métodos Bayesianos", area: "EYP", creditos: 10, semestre: 7, prerequisitos: ["EYP2114"] },
     { id: "IMT2260", nombre: "Teoría de Aprendizaje Automático", area: "IMT", creditos: 10, semestre: 7, prerequisitos: ["IMT2250", "EYP2114"] },
-    { id: "OPR2", nombre: "Optativo de Profundización / Minor 2", area: "OPR", creditos: 10, semestre: 7, prerequisitos: [] },
-    { id: "OFG5", nombre: "Electivo Formación General 5", area: "OFG", creditos: 10, semestre: 7, prerequisitos: [] },
+    { id: "OPR2", nombre: "Optativo de Profundización / Minor 2", area: "OPR", creditos: 10, semestre: 7, prerequisitos: [], tav: { tipo: "opr", nota: "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." } },
+    { id: "OFG5", nombre: "Electivo Formación General 5", area: "OFG", creditos: 10, semestre: 7, prerequisitos: [], tav: { tipo: "electivo", nota: "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." } },
 
     { id: "IMT2270", nombre: "Proyecto de Graduación", area: "IMT", creditos: 10, semestre: 8, prerequisitos: ["ETI195", "IMT2250", "EYP280I", "IMT2260"] },
-    { id: "OPR3", nombre: "Optativo de Profundización / Minor 3", area: "OPR", creditos: 10, semestre: 8, prerequisitos: [] },
-    { id: "OPR4", nombre: "Optativo de Profundización / Minor 4", area: "OPR", creditos: 10, semestre: 8, prerequisitos: [] },
-    { id: "OPR5", nombre: "Optativo de Profundización / Minor 5", area: "OPR", creditos: 10, semestre: 8, prerequisitos: [] },
-    { id: "OFG6", nombre: "Electivo Formación General 6", area: "OFG", creditos: 10, semestre: 8, prerequisitos: [] },
-    { id: "VRA0001", nombre: "Integridad Académica", area: "REQ", creditos: 0, semestre: 1, prerequisitos: [] }
+    { id: "OPR3", nombre: "Optativo de Profundización / Minor 3", area: "OPR", creditos: 10, semestre: 8, prerequisitos: [], tav: { tipo: "opr", nota: "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." } },
+    { id: "OPR4", nombre: "Optativo de Profundización / Minor 4", area: "OPR", creditos: 10, semestre: 8, prerequisitos: [], tav: { tipo: "opr", nota: "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." } },
+    { id: "OPR5", nombre: "Optativo de Profundización / Minor 5", area: "OPR", creditos: 10, semestre: 8, prerequisitos: [], tav: { tipo: "opr", nota: "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." } },
+    { id: "OFG6", nombre: "Electivo Formación General 6", area: "OFG", creditos: 10, semestre: 8, prerequisitos: [], tav: { tipo: "electivo", nota: "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." } },
+    { id: "VRA0001", nombre: "Integridad Académica", area: "REQ", creditos: 0, semestre: 1, prerequisitos: [], tav: { tipo: "requisito", nota: "Disponible en TAV (ej. VRA4000 Integridad Académica en la UC, 0 cr)." } }
   ]
 };
 
@@ -77,6 +95,8 @@ let hoveredCourseId = null;
 let showAllArrows = false;
 let activeAreaFilter = "ALL";
 let searchQuery = "";
+let activeViewTab = "malla";
+let tavFilter = "ALL";
 
 // Course lookup map
 let courseMap = new Map();
@@ -99,10 +119,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadStorage();
 
   // Setup DOM elements
+  initViewTabs();
   initFilters();
   initListeners();
   initSemesterNav();
   renderBoard();
+  renderTavView();
   updateStats();
 
   // Initial draw of connections
@@ -244,6 +266,7 @@ function initListeners() {
       approvedCourses.clear();
       saveStorage();
       renderBoard();
+      renderTavView();
       updateStats();
       drawConnections();
     }
@@ -360,6 +383,8 @@ function createCourseCard(course) {
   card.dataset.area = course.area;
   card.style.borderLeftColor = areaInfo.color;
 
+  const tavBadge = course.tav ? `<span class="tav-pill-mini" title="Posible en Temporada Académica de Verano">TAV</span>` : "";
+
   card.innerHTML = `
     <div class="card-top">
       <span class="card-code" style="color:${areaInfo.color}">${course.id}</span>
@@ -367,7 +392,10 @@ function createCourseCard(course) {
     </div>
     <div class="card-name">${course.nombre}</div>
     <div class="card-bottom">
-      <span class="card-tag" style="background:${areaInfo.color}25; color:${areaInfo.color}">${course.area}</span>
+      <div class="card-tags-group">
+        <span class="card-tag" style="background:${areaInfo.color}25; color:${areaInfo.color}">${course.area}</span>
+        ${tavBadge}
+      </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span class="card-status-badge ${statusClass}">
           ${isApproved ? '✓' : (prereqsMet ? '●' : '🔒')} ${statusText}
@@ -428,6 +456,7 @@ function toggleCourseApproval(courseId) {
   }
   saveStorage();
   renderBoard();
+  renderTavView();
   updateStats();
   if (selectedCourseId) updateDrawer(selectedCourseId);
   drawConnections();
@@ -602,6 +631,60 @@ function updateStats() {
   document.getElementById("stat-percent").innerText = `${pct}%`;
   document.getElementById("stat-available").innerText = availableCount;
   document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+
+  updateTavBadge();
+}
+
+function getTavMallaItems() {
+  const directItems = [];
+  const ofgCourses = [];
+  const oprCourses = [];
+
+  mallaData.cursos.forEach(c => {
+    if (!c.tav) return;
+    if (c.id.startsWith("OFG")) {
+      ofgCourses.push(c);
+    } else if (c.id.startsWith("OPR")) {
+      oprCourses.push(c);
+    } else {
+      directItems.push({ kind: "course", course: c });
+    }
+  });
+
+  if (ofgCourses.length > 0) {
+    directItems.push({ kind: "slot-group", groupKey: "OFG", label: "Electivos Formación General (OFG)", courses: ofgCourses });
+  }
+  if (oprCourses.length > 0) {
+    directItems.push({ kind: "slot-group", groupKey: "OPR", label: "Optativos de Profundización / Minor (OPR)", courses: oprCourses });
+  }
+  return directItems;
+}
+
+function getTavItemStatus(item) {
+  if (item.kind === "course") {
+    const isApproved = approvedCourses.has(item.course.id);
+    const prereqsMet = checkPrereqsMet(item.course);
+    return { isApproved, prereqsMet };
+  }
+  const pending = item.courses.find(c => !approvedCourses.has(c.id));
+  return {
+    isApproved: !pending,
+    prereqsMet: true,
+    nextPending: pending || null,
+    approvedCount: item.courses.filter(c => approvedCourses.has(c.id)).length,
+    totalCount: item.courses.length
+  };
+}
+
+function updateTavBadge() {
+  const badge = document.getElementById("tab-tav-badge");
+  if (!badge) return;
+  const items = getTavMallaItems();
+  const availableNow = items.filter(item => {
+    const st = getTavItemStatus(item);
+    return !st.isApproved && st.prereqsMet;
+  }).length;
+  badge.innerText = availableNow;
 }
 
 // ================= DRAWER / BOTTOM SHEET INSPECTOR =================
@@ -694,6 +777,18 @@ function updateDrawer(courseId) {
     });
   }
 
+  // TAV info in drawer
+  const tavInfoEl = document.getElementById("drawer-tav-info");
+  if (tavInfoEl) {
+    if (course.tav) {
+      tavInfoEl.className = "drawer-tav-box";
+      tavInfoEl.innerHTML = `<strong>Posible en verano (TAV):</strong> ${course.tav.nota}`;
+    } else {
+      tavInfoEl.className = "drawer-tav-box is-unavailable";
+      tavInfoEl.innerHTML = `Sin registro en Buscacursos TAV 2025-3. Revisa la oferta vigente de cada año en <a href="https://buscacursos.uc.cl/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue)">buscacursos.uc.cl</a>.`;
+    }
+  }
+
   // Toggle button text
   const toggleBtn = document.getElementById("drawer-toggle-btn");
   if (isApproved) {
@@ -733,6 +828,7 @@ function importProgress(e) {
         approvedCourses = new Set(parsed.aprobados);
         saveStorage();
         renderBoard();
+        renderTavView();
         updateStats();
         drawConnections();
         alert("¡Avance importado exitosamente!");
@@ -744,4 +840,341 @@ function importProgress(e) {
     }
   };
   reader.readAsText(file);
+}
+
+// ================= VIEW TABS & TAV PLANNER =================
+function initViewTabs() {
+  const tablist = document.querySelector(".view-tablist");
+  const tabs = Array.from(document.querySelectorAll(".view-tab[role='tab']"));
+  const panels = [
+    document.getElementById("panel-malla"),
+    document.getElementById("panel-tav")
+  ].filter(Boolean);
+
+  if (!tablist || tabs.length === 0) return;
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      const targetTab = tab.id === "tab-tav" ? "tav" : "malla";
+      switchViewTab(targetTab);
+    });
+
+    tab.addEventListener("keydown", (e) => {
+      let nextIndex = null;
+      if (e.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIndex = 0;
+      else if (e.key === "End") nextIndex = tabs.length - 1;
+
+      if (nextIndex !== null) {
+        e.preventDefault();
+        tabs[nextIndex].focus();
+        const targetTab = tabs[nextIndex].id === "tab-tav" ? "tav" : "malla";
+        switchViewTab(targetTab);
+      }
+    });
+  });
+
+  // Sync tab state if browser Find-in-Page reveals a hidden="until-found" panel
+  panels.forEach(panel => {
+    panel.addEventListener("beforematch", () => {
+      const targetTab = panel.id === "panel-tav" ? "tav" : "malla";
+      switchViewTab(targetTab);
+    });
+  });
+}
+
+function switchViewTab(tabName) {
+  activeViewTab = tabName === "tav" ? "tav" : "malla";
+  const tabMalla = document.getElementById("tab-malla");
+  const tabTav = document.getElementById("tab-tav");
+  const panelMalla = document.getElementById("panel-malla");
+  const panelTav = document.getElementById("panel-tav");
+
+  if (!tabMalla || !tabTav || !panelMalla || !panelTav) return;
+
+  const isMalla = activeViewTab === "malla";
+
+  tabMalla.setAttribute("aria-selected", String(isMalla));
+  tabMalla.tabIndex = isMalla ? 0 : -1;
+
+  tabTav.setAttribute("aria-selected", String(!isMalla));
+  tabTav.tabIndex = !isMalla ? 0 : -1;
+
+  if (isMalla) {
+    panelMalla.hidden = false;
+    panelTav.setAttribute("hidden", "until-found");
+    requestAnimationFrame(() => drawConnections());
+  } else {
+    panelTav.hidden = false;
+    panelMalla.setAttribute("hidden", "until-found");
+    renderTavView();
+  }
+}
+
+function renderTavView() {
+  const container = document.getElementById("tav-container");
+  if (!container) return;
+
+  const tavInfo = mallaData.tav_info || FALLBACK_MALLA.tav_info;
+  const mallaItems = getTavMallaItems();
+  const complementarios = tavInfo.complementarios || [];
+  const noOfferCourses = mallaData.cursos.filter(c => !c.tav);
+
+  const availableMallaCount = mallaItems.filter(item => {
+    const st = getTavItemStatus(item);
+    return !st.isApproved && st.prereqsMet;
+  }).length;
+
+  const availableCompCount = complementarios.filter(c => {
+    const reqs = c.prerequisitos_malla || [];
+    return reqs.every(pid => approvedCourses.has(pid));
+  }).length;
+
+  const filterButtons = [
+    { id: "ALL", label: "Todos" },
+    { id: "AVAILABLE", label: "Disponibles para mí" },
+    { id: "MALLA", label: "Ramos de la malla" },
+    { id: "COMP", label: "Articulación / OPR / Equivalencias" }
+  ];
+
+  const showMallaSection = tavFilter === "ALL" || tavFilter === "AVAILABLE" || tavFilter === "MALLA";
+  const showCompSection = tavFilter === "ALL" || tavFilter === "AVAILABLE" || tavFilter === "COMP";
+
+  const filteredMallaItems = mallaItems.filter(item => {
+    if (tavFilter !== "AVAILABLE") return true;
+    const st = getTavItemStatus(item);
+    return !st.isApproved && st.prereqsMet;
+  });
+
+  const filteredCompItems = complementarios.filter(c => {
+    if (tavFilter !== "AVAILABLE") return true;
+    const reqs = c.prerequisitos_malla || [];
+    return reqs.every(pid => approvedCourses.has(pid));
+  });
+
+  container.innerHTML = `
+    <section class="tav-hero">
+      <div class="tav-hero-text">
+        <h2 class="tav-hero-title">Temporada Académica de Verano (TAV) · UC</h2>
+        <p class="tav-hero-desc">
+          ${tavInfo.nota_general} Los estados se calculan automáticamente según tu avance actual en la malla.
+        </p>
+        <div class="tav-rules-chips">
+          <span class="tav-rule-chip">Tope habitual: ${tavInfo.max_creditos} créditos UC</span>
+          <span class="tav-rule-chip">Referencia: ${tavInfo.periodo_referencia}</span>
+          <span class="tav-rule-chip">Exámenes/requisitos 0 cr no consumen tope</span>
+        </div>
+      </div>
+      <div class="tav-hero-actions">
+        <a class="btn btn-primary tav-external-link" href="${tavInfo.buscacursos_url}" target="_blank" rel="noopener noreferrer">
+          Ver oferta oficial en Buscacursos UC
+        </a>
+      </div>
+    </section>
+
+    <section class="tav-controls">
+      <div class="tav-summary-strip">
+        <span class="tav-summary-pill">Disponibles en malla: <strong>${availableMallaCount}</strong></span>
+        <span class="tav-summary-pill is-amber">Opciones articulación / OPR disponibles: <strong>${availableCompCount}</strong></span>
+      </div>
+      <div class="filter-pills" id="tav-filter-pills">
+        ${filterButtons.map(b => `
+          <button type="button" class="pill ${tavFilter === b.id ? "active" : ""}" data-tav-filter="${b.id}" style="--pill-color: #f59e0b; --pill-bg: #d97706;">
+            ${b.label}
+          </button>
+        `).join("")}
+      </div>
+    </section>
+
+    ${showMallaSection ? `
+      <section class="tav-section">
+        <div class="tav-section-header">
+          <h3 class="tav-section-title">Ramos y requisitos de la malla LICD con opción en TAV</h3>
+          <p class="tav-section-subtitle">Haz clic en una tarjeta para ver detalles o usa el botón ✓ para actualizar tu avance.</p>
+        </div>
+        <div class="tav-grid" id="tav-malla-grid"></div>
+      </section>
+    ` : ""}
+
+    ${showCompSection ? `
+      <section class="tav-section">
+        <div class="tav-section-header">
+          <h3 class="tav-section-title">Cursos UC dictados en TAV útiles para Minor de Articulación, OPR o equivalencia</h3>
+          <p class="tav-section-subtitle">Registrados en Buscacursos 2025-3. Confirma siempre con el IMC o tu unidad académica antes de inscribir.</p>
+        </div>
+        <div class="tav-grid" id="tav-comp-grid"></div>
+      </section>
+    ` : ""}
+
+    <details class="tav-details">
+      <summary>Ramos de la malla LICD sin registro en TAV 2025-3 (${noOfferCourses.length})</summary>
+      <p class="tav-card-note" style="margin-top:8px;">
+        Estos cursos obligatorios de la malla no aparecieron en la oferta de Buscacursos 2025-3. De todas formas, revisa Buscacursos cada diciembre por si la facultad abre secciones nuevas.
+      </p>
+      <div class="tav-no-offer-list">
+        ${noOfferCourses.map(c => `
+          <span class="tav-no-offer-chip"><strong>${c.id}</strong> · ${c.nombre} (S${c.semestre})</span>
+        `).join("")}
+      </div>
+    </details>
+  `;
+
+  // Filter pill listeners
+  container.querySelectorAll("[data-tav-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      tavFilter = btn.dataset.tavFilter;
+      renderTavView();
+    });
+  });
+
+  // Populate Malla TAV cards
+  const mallaGrid = document.getElementById("tav-malla-grid");
+  if (mallaGrid) {
+    if (filteredMallaItems.length === 0) {
+      mallaGrid.innerHTML = `<div class="tav-empty">No hay ramos de la malla con opción TAV que cumplan el filtro actual.</div>`;
+    } else {
+      filteredMallaItems.forEach(item => {
+        mallaGrid.appendChild(createTavMallaCard(item));
+      });
+    }
+  }
+
+  // Populate Complementary TAV cards
+  const compGrid = document.getElementById("tav-comp-grid");
+  if (compGrid) {
+    if (filteredCompItems.length === 0) {
+      compGrid.innerHTML = `<div class="tav-empty">No hay cursos complementarios que cumplan el filtro actual.</div>`;
+    } else {
+      filteredCompItems.forEach(c => {
+        compGrid.appendChild(createTavCompCard(c));
+      });
+    }
+  }
+}
+
+function createTavMallaCard(item) {
+  const st = getTavItemStatus(item);
+  const statusClass = st.isApproved ? "approved" : (st.prereqsMet ? "available" : "locked");
+  const statusText = st.isApproved ? "Aprobado" : (st.prereqsMet ? "Disponible" : "Bloqueado");
+
+  const refCourse = item.kind === "course" ? item.course : (st.nextPending || item.courses[0]);
+  const areaInfo = mallaData.areas[refCourse.area] || { nombre: refCourse.area, color: "#64748b" };
+
+  const tipoLabels = {
+    directo: "Oferta directa TAV",
+    electivo: "Electivo en TAV",
+    requisito: "Requisito transversal",
+    opr: "Slot OPR / Minor"
+  };
+
+  const card = document.createElement("article");
+  card.className = `tav-card is-interactive ${statusClass}`;
+  card.style.borderLeftColor = areaInfo.color;
+
+  if (item.kind === "course") {
+    const c = item.course;
+    const prereqHtml = (c.prerequisitos && c.prerequisitos.length > 0)
+      ? `<div class="tav-card-prereqs">Prerreq: ${c.prerequisitos.map(pid => `${pid} ${approvedCourses.has(pid) ? "✓" : "⏳"}`).join(" · ")}</div>`
+      : "";
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="card-code" style="color:${areaInfo.color}">${c.id} · S${c.semestre}</span>
+        <span class="card-credits">${c.creditos} cr</span>
+      </div>
+      <div class="card-name">${c.nombre}</div>
+      <p class="tav-card-note">${c.tav.nota}</p>
+      ${prereqHtml}
+      <div class="card-bottom">
+        <span class="tav-type-badge">${tipoLabels[c.tav.tipo] || "TAV"}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="card-status-badge ${statusClass}">${st.isApproved ? "✓" : (st.prereqsMet ? "●" : "🔒")} ${statusText}</span>
+          <button type="button" class="check-btn" title="Marcar como aprobado" aria-label="Alternar aprobación de ${c.id}">✓</button>
+        </div>
+      </div>
+    `;
+
+    card.querySelector(".check-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCourseApproval(c.id);
+    });
+    card.addEventListener("click", () => {
+      selectedCourseId = c.id;
+      openDrawer(c.id);
+    });
+  } else {
+    const slotText = st.nextPending
+      ? `Siguiente pendiente: <strong>${st.nextPending.id}</strong> (S${st.nextPending.semestre})`
+      : `Todos los cupos completados (${st.approvedCount}/${st.totalCount})`;
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="card-code" style="color:${areaInfo.color}">${item.groupKey} · ${st.approvedCount}/${st.totalCount} aprobados</span>
+        <span class="card-credits">10 cr c/u</span>
+      </div>
+      <div class="card-name">${item.label}</div>
+      <p class="tav-card-note">${refCourse.tav.nota}</p>
+      <div class="tav-card-prereqs">${slotText}</div>
+      <div class="card-bottom">
+        <span class="tav-type-badge">${tipoLabels[refCourse.tav.tipo] || "TAV"}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="card-status-badge ${statusClass}">${st.isApproved ? "✓" : "●"} ${statusText}</span>
+          ${st.nextPending ? `<button type="button" class="check-btn" title="Marcar ${st.nextPending.id} como aprobado" aria-label="Marcar ${st.nextPending.id} como aprobado">✓</button>` : ""}
+        </div>
+      </div>
+    `;
+
+    const btn = card.querySelector(".check-btn");
+    if (btn && st.nextPending) {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleCourseApproval(st.nextPending.id);
+      });
+    }
+    card.addEventListener("click", () => {
+      selectedCourseId = refCourse.id;
+      openDrawer(refCourse.id);
+    });
+  }
+
+  return card;
+}
+
+function createTavCompCard(c) {
+  const areaInfo = mallaData.areas[c.area] || { nombre: c.area, color: "#64748b" };
+  const reqs = c.prerequisitos_malla || [];
+  const prereqsMet = reqs.every(pid => approvedCourses.has(pid));
+  const statusClass = prereqsMet ? "available" : "locked";
+
+  const catLabels = {
+    articulacion: "Minor Articulación",
+    equivalencia: "Consultar equivalencia",
+    opr_especialidad: "Especialidad / OPR",
+    electivo: "Electivo / OFG"
+  };
+
+  const prereqHtml = reqs.length > 0
+    ? `<div class="tav-card-prereqs">Prerreq. ref.: ${reqs.map(pid => `${pid} ${approvedCourses.has(pid) ? "✓" : "⏳"}`).join(" · ")}</div>`
+    : `<div class="tav-card-prereqs">Sin prerrequisito previo en malla (verificar en Buscacursos).</div>`;
+
+  const card = document.createElement("article");
+  card.className = `tav-card ${statusClass}`;
+  card.style.borderLeftColor = areaInfo.color;
+  card.innerHTML = `
+    <div class="card-top">
+      <span class="card-code" style="color:${areaInfo.color}">${c.id}</span>
+      <span class="card-credits">${c.creditos} cr</span>
+    </div>
+    <div class="card-name">${c.nombre}</div>
+    <p class="tav-card-note">${c.nota}</p>
+    ${prereqHtml}
+    <div class="card-bottom">
+      <span class="tav-type-badge is-secondary">${catLabels[c.categoria] || "TAV"}</span>
+      <span class="card-status-badge ${statusClass}">
+        ${prereqsMet ? "● Cumples ref." : "🔒 Falta prerreq."}
+      </span>
+    </div>
+  `;
+  return card;
 }

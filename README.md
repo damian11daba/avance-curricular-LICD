@@ -29,6 +29,8 @@ Impartida conjuntamente por:
 * 💾 **Persistencia y Portabilidad:**
   * Tu avance queda guardado automáticamente en el navegador (`localStorage`).
   * Botones para **Exportar** e **Importar** tu avance en formato JSON.
+* ☀️ **Pestaña de Temporada Académica de Verano (TAV):**
+  * Vista dedicada para revisar qué ramos de la malla LICD, electivos (`TTF` / `OFG`), requisitos transversales (`VRA`) y cursos complementarios de articulación/OPR se pueden tomar en verano (referencia Buscacursos UC `2025-3`), cruzados automáticamente con tus prerrequisitos aprobados.
 
 ---
 
@@ -39,7 +41,7 @@ Impartida conjuntamente por:
   * `IIC1103` Introducción a la Programación (10 cr)
   * `MAT1107` Introducción al Cálculo (10 cr)
   * `MAT1207` Introducción al Álgebra y Geometría (10 cr)
-  * `MAT007` Taller de Matemáticas para Estadística (5 cr)
+  * `MAT007` Taller de Matemáticas para Estadística (15 cr)
   * `FIL2001` Filosofía: ¿Para Qué? (10 cr)
   * `VRA100C` Examen de Comunicación Escrita (0 cr)
 * **Semestre II:**

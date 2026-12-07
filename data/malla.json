@@ -8,6 +8,104 @@
   ],
   "duracion_semestres": 8,
   "creditos_totales": 405,
+  "tav_info": {
+    "periodo_referencia": "2025-3 (Buscacursos UC)",
+    "max_creditos": 15,
+    "buscacursos_url": "https://buscacursos.uc.cl/",
+    "nota_general": "La Temporada Académica de Verano (TAV) se realiza generalmente en enero con un tope habitual de 15 créditos UC en cursos lectivos. La oferta exacta varía cada verano según cada unidad académica.",
+    "complementarios": [
+      {
+        "id": "MAT1620",
+        "nombre": "Cálculo II",
+        "area": "MAT",
+        "creditos": 10,
+        "categoria": "articulacion",
+        "prerequisitos_malla": ["MAT1610"],
+        "nota": "Útil para Minor de Articulación a Ingeniería Civil; revisar plan del minor o equivalencia."
+      },
+      {
+        "id": "MAT1630",
+        "nombre": "Cálculo III",
+        "area": "MAT",
+        "creditos": 10,
+        "categoria": "articulacion",
+        "prerequisitos_malla": ["MAT1620"],
+        "nota": "Útil para Minor de Articulación a Ingeniería Civil."
+      },
+      {
+        "id": "MAT1640",
+        "nombre": "Ecuaciones Diferenciales",
+        "area": "MAT",
+        "creditos": 10,
+        "categoria": "articulacion",
+        "prerequisitos_malla": ["MAT1620"],
+        "nota": "Útil para Minor de Articulación a Ingeniería Civil."
+      },
+      {
+        "id": "MAT1203",
+        "nombre": "Álgebra Lineal",
+        "area": "MAT",
+        "creditos": 10,
+        "categoria": "equivalencia",
+        "prerequisitos_malla": ["MAT1207"],
+        "nota": "Curso clásico de Ingeniería. Consultar con el IMC antes de inscribir si buscas equivalencia con IMT2210 o articulación."
+      },
+      {
+        "id": "EYP1113",
+        "nombre": "Probabilidades y Estadística",
+        "area": "EYP",
+        "creditos": 10,
+        "categoria": "equivalencia",
+        "prerequisitos_malla": ["MAT1610"],
+        "nota": "Curso transversal de Ingeniería. Consultar con el IMC antes de inscribir (el mínimo de LICD es EYP1025)."
+      },
+      {
+        "id": "MAN3060",
+        "nombre": "Visualización de Datos",
+        "area": "IIC",
+        "creditos": 5,
+        "categoria": "opr_especialidad",
+        "prerequisitos_malla": [],
+        "nota": "Dictado en TAV 2025-3 (5 cr, Ingeniería). Confirmar autorización académica si deseas validarlo como crédito OPR."
+      },
+      {
+        "id": "MAN3100",
+        "nombre": "Procesamiento de Datos Masivos",
+        "area": "IIC",
+        "creditos": 5,
+        "categoria": "opr_especialidad",
+        "prerequisitos_malla": [],
+        "nota": "Dictado en TAV 2025-3 (5 cr, Ingeniería). Confirmar autorización académica para OPR."
+      },
+      {
+        "id": "MDS3100",
+        "nombre": "Ciencia de Datos Geoespaciales",
+        "area": "IMT",
+        "creditos": 5,
+        "categoria": "opr_especialidad",
+        "prerequisitos_malla": [],
+        "nota": "Dictado en TAV 2025-3 (5 cr, IMC). Curso de profundización / Magíster; requiere verificar requisitos de inscripción."
+      },
+      {
+        "id": "MDS3130",
+        "nombre": "Procesamiento de Lenguaje Natural",
+        "area": "IMT",
+        "creditos": 5,
+        "categoria": "opr_especialidad",
+        "prerequisitos_malla": [],
+        "nota": "Dictado en TAV 2025-3 (5 cr, IMC). Curso de profundización / Magíster; requiere verificar requisitos de inscripción."
+      },
+      {
+        "id": "FIL011",
+        "nombre": "Lógica",
+        "area": "OFG",
+        "creditos": 10,
+        "categoria": "electivo",
+        "prerequisitos_malla": [],
+        "nota": "Dictado por Filosofía en TAV 2025-3. Verificar en Buscacursos si aplica como OFG/optativo según tu cohorte."
+      }
+    ]
+  },
   "areas": {
     "IIC": { "nombre": "Ciencias de la Computación", "color": "#2563eb", "bg": "#1d4ed820" },
     "MAT": { "nombre": "Matemáticas", "color": "#9333ea", "bg": "#7e22ce20" },
@@ -25,7 +123,8 @@
       "area": "IIC",
       "creditos": 10,
       "semestre": 1,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "directo", "nota": "Dictado regularmente en TAV (Ingeniería / DCC)." }
     },
     {
       "id": "MAT1107",
@@ -47,7 +146,7 @@
       "id": "MAT007",
       "nombre": "Taller de Matemáticas para Estadística",
       "area": "MAT",
-      "creditos": 5,
+      "creditos": 15,
       "semestre": 1,
       "prerequisitos": []
     },
@@ -65,7 +164,8 @@
       "area": "REQ",
       "creditos": 0,
       "semestre": 1,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "requisito", "nota": "Habilitado en TAV (0 cr, no consume tope de 15 créditos)." }
     },
     {
       "id": "IIC2233",
@@ -97,7 +197,8 @@
       "area": "MAT",
       "creditos": 10,
       "semestre": 2,
-      "prerequisitos": ["MAT1107"]
+      "prerequisitos": ["MAT1107"],
+      "tav": { "tipo": "directo", "nota": "Dictado regularmente en TAV (Facultad de Matemáticas)." }
     },
     {
       "id": "TTF001",
@@ -105,7 +206,8 @@
       "area": "OFG",
       "creditos": 10,
       "semestre": 2,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "electivo", "nota": "En TAV suelen abrirse varios cursos TTF (ej. TTF036, TTF207, TTF208, TTF209, TTF226)." }
     },
     {
       "id": "VRA2000",
@@ -113,7 +215,8 @@
       "area": "REQ",
       "creditos": 0,
       "semestre": 2,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "requisito", "nota": "Habilitado en TAV (English Test ALTE 2 + cursos EUC de nivelación)." }
     },
     {
       "id": "IIC1253",
@@ -153,7 +256,8 @@
       "area": "OFG",
       "creditos": 10,
       "semestre": 3,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "electivo", "nota": "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." }
     },
     {
       "id": "EYP1025",
@@ -193,7 +297,8 @@
       "area": "OFG",
       "creditos": 10,
       "semestre": 4,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "electivo", "nota": "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." }
     },
     {
       "id": "EYP2114",
@@ -225,7 +330,8 @@
       "area": "OPR",
       "creditos": 10,
       "semestre": 5,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "opr", "nota": "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." }
     },
     {
       "id": "OFG3",
@@ -233,7 +339,8 @@
       "area": "OFG",
       "creditos": 10,
       "semestre": 5,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "electivo", "nota": "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." }
     },
     {
       "id": "EYP210I",
@@ -273,7 +380,8 @@
       "area": "OFG",
       "creditos": 10,
       "semestre": 6,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "electivo", "nota": "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." }
     },
     {
       "id": "EYP211I",
@@ -305,7 +413,8 @@
       "area": "OPR",
       "creditos": 10,
       "semestre": 7,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "opr", "nota": "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." }
     },
     {
       "id": "OFG5",
@@ -313,7 +422,8 @@
       "area": "OFG",
       "creditos": 10,
       "semestre": 7,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "electivo", "nota": "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." }
     },
     {
       "id": "IMT2270",
@@ -329,7 +439,8 @@
       "area": "OPR",
       "creditos": 10,
       "semestre": 8,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "opr", "nota": "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." }
     },
     {
       "id": "OPR4",
@@ -337,7 +448,8 @@
       "area": "OPR",
       "creditos": 10,
       "semestre": 8,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "opr", "nota": "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." }
     },
     {
       "id": "OPR5",
@@ -345,7 +457,8 @@
       "area": "OPR",
       "creditos": 10,
       "semestre": 8,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "opr", "nota": "Posible vía Minor de Articulación (MAT1620/1630/1640) u optativos autorizados." }
     },
     {
       "id": "OFG6",
@@ -353,7 +466,8 @@
       "area": "OFG",
       "creditos": 10,
       "semestre": 8,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "electivo", "nota": "Oferta acotada en TAV (ej. ESO013 Artes o cursos TTF según periodo)." }
     },
     {
       "id": "VRA0001",
@@ -361,7 +475,8 @@
       "area": "REQ",
       "creditos": 0,
       "semestre": 1,
-      "prerequisitos": []
+      "prerequisitos": [],
+      "tav": { "tipo": "requisito", "nota": "Disponible en TAV (ej. VRA4000 Integridad Académica en la UC, 0 cr)." }
     }
   ]
 }

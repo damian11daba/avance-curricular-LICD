@@ -71,88 +71,116 @@
       </div>
     </section>
 
-    <!-- Control Toolbar: Miro Arrow Mode, Filters, Search -->
-    <section class="toolbar">
-      <div class="toolbar-left">
-        <!-- Miro Arrows Mode Switch -->
-        <div class="toggle-group">
-          <span class="toggle-label">Flechas Miro:</span>
-          <label class="switch" aria-label="Alternar mostrar todas las flechas">
-            <input type="checkbox" id="toggle-all-arrows">
-            <span class="slider round"></span>
-          </label>
-          <span class="toggle-status" id="toggle-status-text">Al seleccionar curso</span>
-        </div>
-
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="input-search" placeholder="Buscar sigla o ramo...">
-        </div>
+    <!-- View Tabs (Malla Curricular vs Temporada Académica de Verano) -->
+    <div class="view-tabs-bar">
+      <div class="view-tablist" role="tablist" aria-label="Vistas del avance curricular">
+        <button type="button" class="view-tab" role="tab" id="tab-malla" aria-selected="true" tabindex="0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Malla Curricular</span>
+        </button>
+        <button type="button" class="view-tab" role="tab" id="tab-tav" aria-selected="false" tabindex="-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span>Verano (TAV)</span>
+          <span class="tab-count-badge" id="tab-tav-badge">0</span>
+        </button>
       </div>
+    </div>
 
-      <div class="toolbar-right">
-        <!-- Area filter badges -->
-        <div class="filter-pills-scroll">
-          <div class="filter-pills" id="area-filters">
-            <!-- Populated by JS -->
+    <!-- Tab Panel 1: Malla Curricular -->
+    <div id="panel-malla" role="tabpanel" aria-labelledby="tab-malla" class="view-tabpanel">
+      <div class="tabpanel-inner tabpanel-malla-inner">
+        <!-- Control Toolbar: Miro Arrow Mode, Filters, Search -->
+        <section class="toolbar">
+          <div class="toolbar-left">
+            <!-- Miro Arrows Mode Switch -->
+            <div class="toggle-group">
+              <span class="toggle-label">Flechas Miro:</span>
+              <label class="switch" aria-label="Alternar mostrar todas las flechas">
+                <input type="checkbox" id="toggle-all-arrows">
+                <span class="slider round"></span>
+              </label>
+              <span class="toggle-status" id="toggle-status-text">Al seleccionar curso</span>
+            </div>
+
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="input-search" placeholder="Buscar sigla o ramo...">
+            </div>
           </div>
-        </div>
+
+          <div class="toolbar-right">
+            <!-- Area filter badges -->
+            <div class="filter-pills-scroll">
+              <div class="filter-pills" id="area-filters">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Semester Navigator (Mobile & Desktop) -->
+        <nav class="sem-nav" id="sem-nav" aria-label="Navegación rápida de semestres">
+          <span class="sem-nav-label">Semestres:</span>
+          <div class="sem-nav-pills" id="sem-nav-pills">
+            <button class="sem-nav-btn active" data-sem="1">S1</button>
+            <button class="sem-nav-btn" data-sem="2">S2</button>
+            <button class="sem-nav-btn" data-sem="3">S3</button>
+            <button class="sem-nav-btn" data-sem="4">S4</button>
+            <button class="sem-nav-btn" data-sem="5">S5</button>
+            <button class="sem-nav-btn" data-sem="6">S6</button>
+            <button class="sem-nav-btn" data-sem="7">S7</button>
+            <button class="sem-nav-btn" data-sem="8">S8</button>
+          </div>
+        </nav>
+
+        <!-- Guide / Legend -->
+        <section class="arrow-legend">
+          <div class="legend-item"><span class="legend-line prereq"></span> <span>Prerrequisitos</span></div>
+          <div class="legend-item"><span class="legend-line unlock"></span> <span>Desbloquea</span></div>
+          <div class="legend-item"><span class="status-indicator available"></span> <span>Disponible</span></div>
+          <div class="legend-item"><span class="status-indicator locked"></span> <span>Bloqueado</span></div>
+          <div class="legend-item"><span class="status-indicator approved"></span> <span>Aprobado</span></div>
+          <div class="legend-item"><span class="tav-pill-mini">TAV</span> <span>Posible en verano</span></div>
+        </section>
+
+        <!-- Interactive Canvas & Semesters Board -->
+        <main class="board-wrapper" id="board-wrapper">
+          <div class="board-container" id="board-container">
+            <!-- SVG Connections Overlay -->
+            <svg class="svg-connections" id="svg-connections" aria-hidden="true">
+              <defs>
+                <!-- Marker for prerequisite incoming arrows (Amber) -->
+                <marker id="arrow-prereq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                </marker>
+                <!-- Marker for unlock outgoing arrows (Cyan) -->
+                <marker id="arrow-unlock" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+                <!-- Marker for ambient all-arrows mode (Subtle) -->
+                <marker id="arrow-ambient" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+                </marker>
+              </defs>
+              <g id="svg-paths-ambient"></g>
+              <g id="svg-paths-active"></g>
+            </svg>
+
+            <!-- Semester Columns Container -->
+            <div class="semesters-row" id="semesters-row">
+              <!-- Semester columns injected by app.js -->
+            </div>
+          </div>
+        </main>
       </div>
-    </section>
+    </div>
 
-    <!-- Quick Semester Navigator (Mobile & Desktop) -->
-    <nav class="sem-nav" id="sem-nav" aria-label="Navegación rápida de semestres">
-      <span class="sem-nav-label">Semestres:</span>
-      <div class="sem-nav-pills" id="sem-nav-pills">
-        <button class="sem-nav-btn active" data-sem="1">S1</button>
-        <button class="sem-nav-btn" data-sem="2">S2</button>
-        <button class="sem-nav-btn" data-sem="3">S3</button>
-        <button class="sem-nav-btn" data-sem="4">S4</button>
-        <button class="sem-nav-btn" data-sem="5">S5</button>
-        <button class="sem-nav-btn" data-sem="6">S6</button>
-        <button class="sem-nav-btn" data-sem="7">S7</button>
-        <button class="sem-nav-btn" data-sem="8">S8</button>
+    <!-- Tab Panel 2: Temporada Académica de Verano (TAV) -->
+    <div id="panel-tav" role="tabpanel" aria-labelledby="tab-tav" class="view-tabpanel" hidden="until-found">
+      <div class="tabpanel-inner tav-wrapper" id="tav-container">
+        <!-- Populated by app.js -->
       </div>
-    </nav>
-
-    <!-- Guide / Legend -->
-    <section class="arrow-legend">
-      <div class="legend-item"><span class="legend-line prereq"></span> <span>Prerrequisitos</span></div>
-      <div class="legend-item"><span class="legend-line unlock"></span> <span>Desbloquea</span></div>
-      <div class="legend-item"><span class="status-indicator available"></span> <span>Disponible</span></div>
-      <div class="legend-item"><span class="status-indicator locked"></span> <span>Bloqueado</span></div>
-      <div class="legend-item"><span class="status-indicator approved"></span> <span>Aprobado</span></div>
-    </section>
-
-    <!-- Interactive Canvas & Semesters Board -->
-    <main class="board-wrapper" id="board-wrapper">
-      <div class="board-container" id="board-container">
-        <!-- SVG Connections Overlay -->
-        <svg class="svg-connections" id="svg-connections">
-          <defs>
-            <!-- Marker for prerequisite incoming arrows (Amber) -->
-            <marker id="arrow-prereq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
-            </marker>
-            <!-- Marker for unlock outgoing arrows (Cyan) -->
-            <marker id="arrow-unlock" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-            </marker>
-            <!-- Marker for ambient all-arrows mode (Subtle) -->
-            <marker id="arrow-ambient" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
-            </marker>
-          </defs>
-          <g id="svg-paths-ambient"></g>
-          <g id="svg-paths-active"></g>
-        </svg>
-
-        <!-- Semester Columns Container -->
-        <div class="semesters-row" id="semesters-row">
-          <!-- Semester columns injected by app.js -->
-        </div>
-      </div>
-    </main>
+    </div>
 
     <!-- Backdrop for mobile bottom-sheet -->
     <div class="drawer-backdrop" id="drawer-backdrop"></div>
@@ -190,6 +218,11 @@
       <div class="drawer-section">
         <h3>Asignaturas que desbloquea:</h3>
         <div class="badge-list" id="drawer-unlocks"></div>
+      </div>
+
+      <div class="drawer-section" id="drawer-tav-section">
+        <h3>Temporada Académica de Verano (TAV):</h3>
+        <div class="drawer-tav-box" id="drawer-tav-info"></div>
       </div>
 
       <div class="drawer-actions">

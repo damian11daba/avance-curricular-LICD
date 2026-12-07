@@ -226,6 +226,91 @@ body {
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ================= VIEW TABS (MALLA VS VERANO TAV) ================= */
+.view-tabs-bar {
+  background: rgba(17, 24, 39, 0.9);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.view-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.view-tablist {
+  display: flex;
+  gap: 6px;
+  padding: 0 24px;
+}
+
+.view-tab {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  touch-action: manipulation;
+}
+
+.view-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.view-tab:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+
+.view-tab[aria-selected="true"] {
+  color: #ffffff;
+}
+
+.view-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  border-block-end: 3px solid var(--accent-blue);
+}
+
+.tab-count-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.view-tabpanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.view-tabpanel[hidden] {
+  /* hidden="until-found" hides contents natively; avoid padding/border/bg on .view-tabpanel itself */
+  flex: 0 0 auto;
+}
+
+.tabpanel-malla-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 /* ================= TOOLBAR & FILTERS ================= */
 .toolbar {
   padding: 10px 24px;
@@ -659,6 +744,27 @@ path.arrow-unlock {
 .card-status-badge.available { color: var(--accent-blue); }
 .card-status-badge.locked { color: var(--text-dim); }
 
+.tav-pill-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  letter-spacing: 0.4px;
+}
+
+.card-tags-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
 .check-btn {
   width: 26px;
   height: 26px;
@@ -844,6 +950,277 @@ path.arrow-unlock {
   font-size: 0.9rem;
 }
 
+.drawer-tav-box {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: #e5e7eb;
+  line-height: 1.45;
+}
+.drawer-tav-box.is-unavailable {
+  background: rgba(31, 41, 55, 0.6);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+/* ================= TEMPORADA ACADÉMICA DE VERANO (TAV) ================= */
+.tav-wrapper {
+  padding: 20px 24px 48px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tav-hero {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.08));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tav-hero-text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.tav-hero-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tav-hero-desc {
+  font-size: 0.84rem;
+  color: #d1d5db;
+  line-height: 1.5;
+}
+
+.tav-rules-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tav-rule-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.75);
+  border: 1px solid var(--border-subtle);
+  color: #e5e7eb;
+}
+
+.tav-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.tav-external-link {
+  text-decoration: none;
+}
+
+.tav-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tav-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tav-summary-pill {
+  background: rgba(31, 41, 55, 0.85);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: #f3f4f6;
+  font-weight: 600;
+}
+.tav-summary-pill strong {
+  color: var(--accent-blue);
+}
+.tav-summary-pill.is-amber strong {
+  color: #fbbf24;
+}
+
+.tav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tav-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tav-section-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tav-section-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.tav-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #64748b;
+  border-radius: 10px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tav-card.is-interactive {
+  cursor: pointer;
+}
+.tav-card.is-interactive:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+.tav-card.approved {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.45);
+  border-left-color: var(--accent-green) !important;
+}
+.tav-card.available {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+.tav-card.locked {
+  opacity: 0.78;
+}
+
+.tav-card-note {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.tav-card-prereqs {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  background: rgba(17, 24, 39, 0.55);
+  border: 1px solid rgba(55, 65, 81, 0.6);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+.tav-type-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.tav-type-badge.is-secondary {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.tav-details {
+  background: rgba(17, 24, 39, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.tav-details summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.tav-details summary::-webkit-details-marker {
+  display: none;
+}
+.tav-details summary::after {
+  content: "▾";
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+.tav-details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.tav-no-offer-list {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tav-no-offer-chip {
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(31, 41, 55, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+.tav-no-offer-chip strong {
+  font-family: 'JetBrains Mono', monospace;
+  color: #e5e7eb;
+}
+
+.tav-empty {
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px dashed var(--border-subtle);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 /* ========================================================= */
 /* ================= MOBILE RESPONSIVE RULES ================= */
 /* ========================================================= */
@@ -893,6 +1270,31 @@ path.arrow-unlock {
   }
 
   /* Toolbar mobile */
+  .view-tablist {
+    padding: 0 16px;
+  }
+  .view-tab {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+  .tav-wrapper {
+    padding: 14px 16px 36px;
+    gap: 16px;
+  }
+  .tav-hero {
+    padding: 14px;
+  }
+  .tav-hero-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+  .tav-hero-actions .btn {
+    justify-content: center;
+  }
+  .tav-grid {
+    grid-template-columns: 1fr;
+  }
+
   .toolbar {
     padding: 8px 16px;
     gap: 10px;
